@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Land Registry Security Demo</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <header>
+
+        <div>
+
+            <p class="eyebrow">
+                CYBERSECURITY DEMONSTRATION
+            </p>
+
+            <h1>
+                Rural Land Registry
+            </h1>
+
+            <p class="subtitle">
+
+                Demonstrate the current workflow,
+                simulate attacks, activate the proposed
+                security system, and run the same attacks again.
+
+            </p>
+
+        </div>
+
+
+        <div class="system-status">
+
+            <span
+                id="statusDot"
+                class="status-dot"
+            ></span>
+
+            <div>
+
+                <span class="status-label">
+                    SYSTEM STATUS
+                </span>
+
+                <strong id="systemStatus">
+                    Current System
+                </strong>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         LAND RECORD
+         ===================================================== -->
+
+    <section class="card">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="section-number">
+                    01
+                </span>
+
+                <h2>
+                    Land Registry Record
+                </h2>
+
+            </div>
+
+            <span class="tag">
+                CURRENT WORKFLOW
+            </span>
+
+        </div>
+
+
+        <div class="record-grid">
+
+            <div>
+
+                <span class="field-label">
+                    Plot ID
+                </span>
+
+                <strong id="plotId">
+                    KA-BLR-10427
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span class="field-label">
+                    District
+                </span>
+
+                <strong id="district">
+                    Bengaluru Rural
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span class="field-label">
+                    Current Owner
+                </span>
+
+                <strong id="owner">
+                    Meera Rao
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span class="field-label">
+                    Area
+                </span>
+
+                <strong id="area">
+                    2.4 acres
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- FILE UPLOAD -->
+
+        <div class="upload-area">
+
+            <h3>
+                Upload Land Record
+            </h3>
+
+            <p>
+                This represents the normal land-record
+                submission process.
+            </p>
+
+
+            <div class="upload-row">
+
+                <input
+                    type="file"
+                    id="landFile"
+                >
+
+
+                <button
+                    class="secondary-button"
+                    onclick="uploadRecord()"
+                >
+                    Upload Record
+                </button>
+
+            </div>
+
+
+            <div
+                id="uploadResult"
+                class="small-result"
+            ></div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         SECURITY SWITCH
+         ===================================================== -->
+
+    <section class="card security-card">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="section-number">
+                    02
+                </span>
+
+                <h2>
+                    Proposed Security System
+                </h2>
+
+            </div>
+
+
+            <span
+                id="securityTag"
+                class="tag warning-tag"
+            >
+                DISABLED
+            </span>
+
+        </div>
+
+
+        <p class="explanation">
+
+            First keep this system disabled and demonstrate
+            an attack. Then enable the proposed system and
+            run the same attack again.
+
+        </p>
+
+
+        <!-- SECURITY CONTROLS -->
+
+        <div class="controls-grid">
+
+
+            <div class="security-control">
+
+                <span>
+                    Certificate Pinning
+                </span>
+
+                <strong
+                    id="pinningStatus"
+                    class="control-off"
+                >
+                    OFF
+                </strong>
+
+            </div>
+
+
+            <div class="security-control">
+
+                <span>
+                    Replay Protection
+                </span>
+
+                <strong
+                    id="replayStatus"
+                    class="control-off"
+                >
+                    OFF
+                </strong>
+
+            </div>
+
+
+            <div class="security-control">
+
+                <span>
+                    2-of-3 Multi-Signature
+                </span>
+
+                <strong
+                    id="multisigStatus"
+                    class="control-off"
+                >
+                    OFF
+                </strong>
+
+            </div>
+
+
+            <div class="security-control">
+
+                <span>
+                    SHA-256 Integrity
+                </span>
+
+                <strong
+                    id="hashStatus"
+                    class="control-off"
+                >
+                    OFF
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- BUTTONS -->
+
+        <div class="button-row">
+
+            <button
+                id="enableButton"
+                class="primary-button"
+                onclick="enableSecurity()"
+            >
+                Enable Proposed Security
+            </button>
+
+
+            <button
+                class="secondary-button"
+                onclick="disableSecurity()"
+            >
+                Disable Security
+            </button>
+
+
+            <button
+                class="reset-button"
+                onclick="resetDemo()"
+            >
+                Reset Demo
+            </button>
+
+        </div>
+
+
+        <div
+            id="securityMessage"
+            class="message"
+        ></div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         ATTACK SIMULATOR
+         ===================================================== -->
+
+    <section class="card">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="section-number">
+                    03
+                </span>
+
+                <h2>
+                    Attack Simulator
+                </h2>
+
+            </div>
+
+
+            <span class="tag attack-tag">
+                LIVE DEMO
+            </span>
+
+        </div>
+
+
+        <p class="explanation">
+
+            Run an attack while the proposed system is OFF.
+            Then enable the proposed system and run the same
+            attack again.
+
+        </p>
+
+
+        <div class="attack-grid">
+
+
+            <!-- CERTIFICATE -->
+
+            <button
+                class="attack-button"
+                onclick="simulateAttack('certificate')"
+            >
+
+                <span class="attack-icon">
+                    ~
+                </span>
+
+                <span>
+
+                    <strong>
+                        Forged Certificate / MITM
+                    </strong>
+
+                    <small>
+                        Attacker presents a fake certificate
+                    </small>
+
+                </span>
+
+            </button>
+
+
+            <!-- REPLAY -->
+
+            <button
+                class="attack-button"
+                onclick="simulateAttack('replay')"
+            >
+
+                <span class="attack-icon">
+                    ↻
+                </span>
+
+                <span>
+
+                    <strong>
+                        Replay Attack
+                    </strong>
+
+                    <small>
+                        Attacker resends a captured transaction
+                    </small>
+
+                </span>
+
+            </button>
+
+
+            <!-- INSIDER -->
+
+            <button
+                class="attack-button"
+                onclick="simulateAttack('insider')"
+            >
+
+                <span class="attack-icon">
+                    !
+                </span>
+
+                <span>
+
+                    <strong>
+                        Malicious Insider
+                    </strong>
+
+                    <small>
+                        One corrupt official attempts approval
+                    </small>
+
+                </span>
+
+            </button>
+
+
+            <!-- TAMPERING -->
+
+            <button
+                class="attack-button"
+                onclick="simulateAttack('tamper')"
+            >
+
+                <span class="attack-icon">
+                    #
+                </span>
+
+                <span>
+
+                    <strong>
+                        Record Tampering
+                    </strong>
+
+                    <small>
+                        Attacker modifies the owner field
+                    </small>
+
+                </span>
+
+            </button>
+
+        </div>
+
+
+        <!-- ATTACK RESULT -->
+
+        <div
+            id="attackResult"
+            class="attack-result neutral"
+        >
+
+            <strong>
+                Waiting for attack...
+            </strong>
+
+            <span>
+                Choose an attack above to begin the demonstration.
+            </span>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         WORKFLOW EXPLANATION
+         ===================================================== -->
+
+    <section class="card">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="section-number">
+                    04
+                </span>
+
+                <h2>
+                    Backend Workflow
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="workflow">
+
+
+            <div class="workflow-step">
+
+                <span>
+                    1
+                </span>
+
+                <div>
+
+                    <strong>
+                        Receive request
+                    </strong>
+
+                    <p>
+                        Land registry receives a transaction
+                        or uploaded record.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="workflow-line"></div>
+
+
+            <div class="workflow-step">
+
+                <span>
+                    2
+                </span>
+
+                <div>
+
+                    <strong id="workflowCheck">
+                        No additional security controls
+                    </strong>
+
+                    <p id="workflowDescription">
+                        Current workflow processes the request normally.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="workflow-line"></div>
+
+
+            <div class="workflow-step">
+
+                <span>
+                    3
+                </span>
+
+                <div>
+
+                    <strong>
+                        Registry decision
+                    </strong>
+
+                    <p id="workflowDecision">
+                        An attack can reach the registry
+                        in this demonstration.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         BACKEND LOGS
+         ===================================================== -->
+
+    <section class="card">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="section-number">
+                    05
+                </span>
+
+                <h2>
+                    Backend Security Log
+                </h2>
+
+            </div>
+
+
+            <button
+                class="small-button"
+                onclick="refreshLogs()"
+            >
+                Refresh
+            </button>
+
+        </div>
+
+
+        <p class="explanation">
+
+            These events are also printed in your Flask
+            terminal. This panel mirrors the backend logs.
+
+        </p>
+
+
+        <div
+            id="logs"
+            class="logs"
+        >
+
+            <div class="empty-log">
+                No security events yet.
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <footer>
+
+        Educational cybersecurity demonstration.
+        All attacks are simulated locally.
+
+    </footer>
+
+
+</div>
+
+
+<script
+    src="{{ url_for('static', filename='script.js') }}"
+></script>
+
+
+</body>
+</html>
